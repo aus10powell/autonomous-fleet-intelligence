@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #06101c;
+  --navy-900: #0a1628;
+  --navy-800: #102038;
+  --navy-700: #16304f;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --cyan-400: #22d3ee;
+  --cyan-300: #67e8f9;
+  --cyan-500: #06b6d4;
+  --off-white: #e8eef5;
+  --foam: #f3f7fb;
+  --background: var(--navy-950);
+  --foreground: var(--off-white);
+  --muted: var(--slate-400);
+  --accent: var(--cyan-400);
+  --card: color-mix(in oklab, var(--navy-800) 88%, transparent);
+  --border: color-mix(in oklab, var(--cyan-400) 18%, transparent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-cyan-300: var(--cyan-300);
+  --color-cyan-400: var(--cyan-400);
+  --color-cyan-500: var(--cyan-500);
+  --color-off-white: var(--off-white);
+  --color-foam: var(--foam);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--cyan-400) 35%, transparent);
+  color: var(--foam);
+}
+
+.ocean-bg {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(34, 211, 238, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(14, 116, 144, 0.18), transparent 50%),
+    radial-gradient(800px 700px at 50% 100%, rgba(15, 48, 80, 0.55), transparent 60%),
+    linear-gradient(180deg, #06101c 0%, #0a1628 45%, #0c1c32 100%);
+}
+
+.wave-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+.glass {
+  background: color-mix(in oklab, var(--navy-800) 72%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.section-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-drift {
+  animation: drift 6s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.8s ease-in-out infinite;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--cyan-400);
+  outline-offset: 3px;
+}
+
+.prose-muted {
+  color: var(--slate-300);
+}
